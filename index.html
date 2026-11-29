@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TKJ MAN 8 JOMBANG</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-brand-500 selection:text-white">
+
+  <!-- ==================== INTERACTIVE STICKY HEADER ==================== -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 h-20 bg-white/95 dark:bg-slate-950/95 border-b border-transparent transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-4">
+
+      <!-- 1. Brand Logo: PirantiReka -->
+      <a href="#beranda" onclick="navigateTo('home', 'beranda')" class="flex items-center gap-2.5 group shrink-0">
+        <div id="brand-initial" class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-violet-600 flex items-center justify-center text-white font-display font-bold text-lg shadow-md shadow-brand-500/25 group-hover:scale-105 transition-transform">
+          P
+        </div>
+        <div class="leading-tight">
+          <span id="brand-title" class="font-display font-bold text-lg tracking-tight text-slate-900 dark:text-white block">
+            Piranti<span class="text-brand-600 dark:text-brand-500">Reka</span>
+          </span>
+          <span id="brand-subtitle" class="text-[10px] font-medium text-slate-500 dark:text-slate-400 block">
+            TKJ MAN 8 Jombang
+          </span>
+        </div>
+      </a>
+
+      <!-- 2. Desktop Horizontal Navigation (Memanjang di Laptop >= 768px) -->
+      <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-1 lg:gap-2">
+        <a href="#beranda" data-nav="beranda" onclick="navigateTo('home', 'beranda')" class="nav-link active px-3 py-2 text-sm font-medium rounded-lg text-brand-600 dark:text-brand-400 transition-colors">
+          Beranda
+        </a>
+
+        <a href="#tentang" data-nav="tentang" onclick="navigateTo('home', 'tentang')" class="nav-link px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white transition-colors">
+          Tentang
+        </a>
+
+        <!-- Menu Pengumpulan Tugas -->
+        <button type="button" data-nav="tugas" onclick="navigateTo('tasks')" class="nav-link flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white transition-colors">
+          <span>Pengumpulan Tugas</span>
+          <span id="desktop-task-badge" class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">2</span>
+        </button>
+
+        <!-- Menu Khusus Guru -->
+        <button type="button" id="nav-teacher-panel" data-nav="teacher" onclick="navigateTo('teacher')" class="hidden nav-link px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white transition-colors">
+          Dashboard Guru
+        </button>
+
+        <!-- Menu Khusus Admin -->
+        <button type="button" id="nav-admin-panel" data-nav="admin" onclick="navigateTo('admin')" class="hidden nav-link px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white transition-colors">
+          Konfigurasi Admin
+        </button>
+
+        <a href="#kontak" data-nav="kontak" onclick="navigateTo('home', 'kontak')" class="nav-link px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white transition-colors">
+          Kontak
+        </a>
+      </nav>
+
+      <!-- 3. Desktop Actions (>= 768px) -->
+      <div class="hidden md:flex items-center gap-2 shrink-0">
+        <button type="button" id="search-btn" aria-label="Buka pencarian" class="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/80 transition-colors">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+          </svg>
+        </button>
+
+        <button type="button" id="theme-toggle" aria-label="Ganti tema" class="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/80 transition-colors">
+          <svg class="w-5 h-5 hidden dark:block text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <div id="desktop-auth-area" class="relative ml-1"></div>
+      </div>
+
+      <!-- 4. Mobile Hamburger Button (< 768px) -->
+      <button type="button" id="mobile-menu-btn" aria-label="Buka menu navigasi" aria-expanded="false" class="md:hidden relative p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors">
+        <span id="mobile-notif-dot" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-amber-500 ring-2 ring-white dark:ring-slate-950"></span>
+        <div class="w-5 h-4 flex flex-col justify-between">
+          <span class="hamburger-line line-1 block h-0.5 w-full bg-current rounded-full"></span>
+          <span class="hamburger-line line-2 block h-0.5 w-full bg-current rounded-full"></span>
+          <span class="hamburger-line line-3 block h-0.5 w-full bg-current rounded-full"></span>
+        </div>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MOBILE SLIDE-IN DRAWER (< 768px) ==================== -->
+  <div id="mobile-backdrop" class="fixed inset-0 z-40 bg-slate-950/60 opacity-0 pointer-events-none transition-opacity duration-300 md:hidden"></div>
+  <aside id="mobile-drawer" aria-label="Menu Mobile" class="fixed top-0 right-0 bottom-0 z-50 w-80 max-w-[85vw] bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out md:hidden flex flex-col">
+    <div class="h-16 px-5 flex items-center justify-between border-b border-slate-100 dark:border-slate-800 shrink-0">
+      <span class="font-display font-bold text-base text-slate-900 dark:text-white">Menu PirantiReka</span>
+      <button type="button" id="mobile-close-btn" aria-label="Tutup menu" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2 shrink-0">
+      <button type="button" id="mobile-search-btn" class="flex-1 flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-xs font-medium text-left">
+        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" /></svg>
+        <span>Cari menu / tugas...</span>
+      </button>
+      <button type="button" id="mobile-theme-toggle" aria-label="Ganti tema" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+        <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+        <svg class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-4 py-4 space-y-1">
+      <a href="#beranda" onclick="navigateTo('home', 'beranda'); closeMobileMenu();" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Beranda</a>
+      <a href="#tentang" onclick="navigateTo('home', 'tentang'); closeMobileMenu();" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Tentang</a>
+
+      <button type="button" onclick="navigateTo('tasks'); closeMobileMenu();" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <span>Pengumpulan Tugas</span>
+        <span id="mobile-task-badge" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">2</span>
+      </button>
+
+      <button type="button" id="mobile-nav-teacher" onclick="navigateTo('teacher'); closeMobileMenu();" class="hidden w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+        Dashboard Guru
+      </button>
+
+      <button type="button" id="mobile-nav-admin" onclick="navigateTo('admin'); closeMobileMenu();" class="hidden w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-emerald-600 dark:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+        Konfigurasi Admin
+      </button>
+
+      <a href="#kontak" onclick="navigateTo('home', 'kontak'); closeMobileMenu();" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Kontak</a>
+    </div>
+
+    <div id="mobile-auth-area" class="p-4 border-t border-slate-100 dark:border-slate-800 shrink-0"></div>
+  </aside>
+
+  <!-- ==================== SEARCH MODAL ==================== -->
+  <div id="search-modal" role="dialog" aria-modal="true" aria-label="Pencarian" class="fixed inset-0 z-50 hidden items-start justify-center pt-24 px-4 bg-slate-950/75">
+    <div class="w-full max-w-xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+      <div class="flex items-center px-4 border-b border-slate-100 dark:border-slate-800">
+        <svg class="w-5 h-5 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" /></svg>
+        <input id="search-input" type="text" placeholder="Cari tugas TKJ, dashboard guru, atau pengaturan..." class="w-full px-3 py-4 text-sm bg-transparent text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none" />
+        <button type="button" id="search-close" class="px-2 py-1 text-xs font-medium text-slate-500 bg-slate-100 dark:bg-slate-800 rounded-md">ESC</button>
+      </div>
+      <div class="p-4">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Akses Role Cepat</p>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="closeSearch(); openLoginModal('siswa');" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300">Login Siswa</button>
+          <button type="button" onclick="closeSearch(); openLoginModal('guru');" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">Login Guru</button>
+          <button type="button" onclick="closeSearch(); openLoginModal('admin');" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">Login Admin</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MULTI-ROLE LOGIN MODAL ==================== -->
+  <div id="login-modal" role="dialog" aria-modal="true" aria-label="Login Portal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+      <div class="px-6 pt-5 pb-4 flex items-center justify-between border-b border-slate-100 dark:border-slate-800">
+        <div>
+          <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white">Masuk ke PirantiReka</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Pilih role untuk mengakses portal TKJ MAN 8 Jombang</p>
+        </div>
+        <button type="button" onclick="closeLoginModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <!-- Tab Pilihan Role -->
+      <div class="px-6 pt-4">
+        <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
+          <button type="button" id="role-tab-siswa" onclick="switchLoginRole('siswa')" class="py-2 text-xs font-bold rounded-lg bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 shadow-xs transition-colors">
+            Siswa
+          </button>
+          <button type="button" id="role-tab-guru" onclick="switchLoginRole('guru')" class="py-2 text-xs font-bold rounded-lg text-slate-600 dark:text-slate-400 transition-colors">
+            Guru
+          </button>
+          <button type="button" id="role-tab-admin" onclick="switchLoginRole('admin')" class="py-2 text-xs font-bold rounded-lg text-slate-600 dark:text-slate-400 transition-colors">
+            Admin
+          </button>
+        </div>
+      </div>
+
+      <form id="login-form" class="p-6 space-y-4">
+        <input type="hidden" id="login-role" value="siswa" />
+
+        <div>
+          <label id="label-login-id" for="login-id" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">NIS / Nomor Induk Siswa</label>
+          <input id="login-id" type="text" required placeholder="Contoh: 20261210" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        </div>
+
+        <div>
+          <label for="login-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nama Lengkap</label>
+          <input id="login-name" type="text" required placeholder="Masukkan nama lengkap" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        </div>
+
+        <!-- Dropdown Kelas Lengkap XII-1 s.d. X-10 -->
+        <div id="field-student-class">
+          <label for="login-class" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Kelas</label>
+          <select id="login-class" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <optgroup label="Kelas XII">
+              <option value="XII-1">XII-1</option>
+              <option value="XII-2">XII-2</option>
+              <option value="XII-3">XII-3</option>
+              <option value="XII-4">XII-4</option>
+              <option value="XII-5">XII-5</option>
+              <option value="XII-6">XII-6</option>
+              <option value="XII-7">XII-7</option>
+              <option value="XII-8">XII-8</option>
+              <option value="XII-9">XII-9</option>
+            </optgroup>
+            <optgroup label="Kelas XI">
+              <option value="XI-1">XI-1</option>
+              <option value="XI-2">XI-2</option>
+              <option value="XI-3">XI-3</option>
+              <option value="XI-4">XI-4</option>
+              <option value="XI-5">XI-5</option>
+              <option value="XI-6">XI-6</option>
+              <option value="XI-7">XI-7</option>
+              <option value="XI-8">XI-8</option>
+              <option value="XI-9">XI-9</option>
+            </optgroup>
+            <optgroup label="Kelas X">
+              <option value="X-1">X-1</option>
+              <option value="X-2">X-2</option>
+              <option value="X-3">X-3</option>
+              <option value="X-4">X-4</option>
+              <option value="X-5">X-5</option>
+              <option value="X-6">X-6</option>
+              <option value="X-7">X-7</option>
+              <option value="X-8">X-8</option>
+              <option value="X-9">X-9</option>
+              <option value="X-10">X-10</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <!-- Field Mata Pelajaran (Role Guru) -->
+        <div id="field-teacher-subject" class="hidden">
+          <label for="login-subject" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Mata Pelajaran Diampu</label>
+          <input id="login-subject" type="text" placeholder="Contoh: Administrasi Infrastruktur Jaringan" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        </div>
+
+        <div class="pt-1 flex items-center justify-between gap-2">
+          <button type="button" onclick="fillDemoAccount()" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">
+            Isi Akun Demo
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-md shadow-brand-500/25 transition-all">
+            Masuk Sekarang
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== VIEW 1: BERANDA ==================== -->
+  <main id="view-home" class="pt-20">
+    <!-- Pengumuman Berjalan dari Admin -->
+    <div id="admin-announcement-bar" class="bg-brand-600/90 text-white text-xs font-medium py-2 px-4 text-center">
+      Portal Praktikum & Pengumpulan Tugas Teknik Komputer dan Jaringan MAN 8 Jombang.
+    </div>
+
+    <!-- Hero Section (Disamakan persis dengan foto) -->
+    <section id="beranda" class="min-h-[84vh] flex items-center py-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto text-center relative z-10">
+        <span id="hero-school-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300 border border-brand-200/60 dark:border-brand-500/30 mb-6">
+          <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+          Teknik Komputer Jaringan - MAN 8 Jombang
+        </span>
+
+        <h1 id="hero-headline" class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-slate-900 dark:text-white leading-tight mb-6">
+          Membangun Infrastruktur Digital, <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-violet-500">Teknologi Jaringan Masa Depan</span>
+        </h1>
+
+        <p id="hero-description" class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
+          Wadah pembelajaran terpadu Teknik Komputer dan Jaringan MAN 8 Jombang untuk mencetak talenta siap kerja di bidang administrasi server, jaringan, dan perangkat keras.
+        </p>
+
+        <!-- Tombol Utama sesuai foto + Akses Role -->
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <button type="button" onclick="navigateTo('tasks')" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 dark:bg-slate-800/80 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 font-semibold text-sm backdrop-blur-xs transition-all">
+            Buka Pengumpulan Tugas
+          </button>
+          <button type="button" onclick="openLoginModal('siswa')" class="px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-lg shadow-brand-500/25 transition-all">
+            Login Siswa
+          </button>
+        </div>
+
+        <!-- Pintasan Login Guru & Admin -->
+        <div class="mt-6 flex items-center justify-center gap-4 text-xs text-slate-500 dark:text-slate-400">
+          <span>Akses Staf:</span>
+          <button type="button" onclick="openLoginModal('guru')" class="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Login Guru</button>
+          <span>•</span>
+          <button type="button" onclick="openLoginModal('admin')" class="font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">Login Admin</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian Kompetensi & Role -->
+    <section id="tentang" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-200/60 dark:border-slate-800/60">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white mb-2">Ekosistem Belajar PirantiReka</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Mendukung kegiatan praktikum server, routing, dan pengumpulan laporan digital siswa TKJ MAN 8 Jombang.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-brand-100 text-brand-700 dark:bg-brand-500/20 dark:text-brand-300">Siswa TKJ</span>
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-3 mb-2">Pengumpulan Laporan</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Kumpulkan file konfigurasi server, topologi jaringan, dan laporan praktikum sesuai kelas masing-masing.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">Guru Produktif</span>
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-3 mb-2">Penugasan & Penilaian</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Terbitkan jobsheet praktikum baru, periksa jawaban siswa yang masuk, dan berikan nilai secara langsung.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">Admin Lab</span>
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-3 mb-2">Konfigurasi Portal</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Kelola informasi portal, pengumuman praktikum, dan pantau rekapitulasi data pembelajaran.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontak dengan Gmail faizhilal86@gmail.com -->
+    <section id="kontak" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-100/70 dark:bg-slate-900/40 border-t border-slate-200/60 dark:border-slate-800/60">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white mb-3">Kontak & Bantuan Teknis</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">
+          Jika mengalami kendala saat login akun siswa atau mengunggah tugas praktikum TKJ, silakan hubungi pengelola melalui email resmi berikut:
+        </p>
+        <div class="inline-flex flex-wrap items-center justify-center gap-3">
+          <a href="mailto:faizhilal86@gmail.com" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-semibold text-slate-900 dark:text-white hover:border-brand-500 transition-colors shadow-xs">
+            <svg class="w-4 h-4 text-brand-600 dark:text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span id="contact-email-display">faizhilal86@gmail.com</span>
+          </a>
+        </div>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-8">
+          © 2026 PirantiReka • Teknik Komputer dan Jaringan MAN 8 Jombang
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VIEW 2: HALAMAN TUGAS (SISWA) ==================== -->
+  <section id="view-tasks" class="hidden pt-28 pb-20 px-4 sm:px-6 lg:px-8 min-h-screen">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div>
+          <button type="button" onclick="navigateTo('home', 'beranda')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline mb-2">
+            ← Kembali ke Beranda
+          </button>
+          <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white">Pengumpulan Tugas TKJ</h1>
+          <p id="student-task-subtitle" class="text-sm text-slate-600 dark:text-slate-400 mt-1">Pilih tugas di sebelah kiri untuk mengunggah jawaban Anda.</p>
+        </div>
+      </div>
+
+      <div id="guest-warning-banner" class="hidden mb-8 p-4 rounded-2xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="font-semibold text-sm text-amber-900 dark:text-amber-200">Anda belum login sebagai Siswa</h3>
+          <p class="text-xs text-amber-700 dark:text-amber-300/80 mt-0.5">Silakan login menggunakan NIS dan kelas Anda agar dapat mengirimkan jawaban tugas.</p>
+        </div>
+        <button type="button" onclick="openLoginModal('siswa')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shrink-0">
+          Login Siswa
+        </button>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5 space-y-3" id="task-list-container"></div>
+        <div class="lg:col-span-7">
+          <div id="task-detail-card" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: DASHBOARD GURU ==================== -->
+  <section id="view-teacher" class="hidden pt-28 pb-20 px-4 sm:px-6 lg:px-8 min-h-screen">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-8">
+        <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">Panel Guru TKJ</span>
+        <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-2">Manajemen Tugas & Jawaban Siswa</h1>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Buat jobsheet tugas baru untuk siswa dan periksa jawaban yang telah dikumpulkan.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6">
+            <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-4">Buat Tugas Baru</h2>
+            <form id="teacher-create-task-form" class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Mata Pelajaran</label>
+                <input id="new-task-subject" type="text" required placeholder="Contoh: Administrasi Sistem Jaringan" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Judul Tugas</label>
+                <input id="new-task-title" type="text" required placeholder="Contoh: Konfigurasi Web Server Ubuntu" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Target Kelas</label>
+                  <select id="new-task-class" class="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white">
+                    <option value="Semua Kelas">Semua Kelas</option>
+                    <optgroup label="Kelas XII">
+                      <option value="XII-1">XII-1</option>
+                      <option value="XII-2">XII-2</option>
+                      <option value="XII-3">XII-3</option>
+                      <option value="XII-4">XII-4</option>
+                      <option value="XII-5">XII-5</option>
+                      <option value="XII-6">XII-6</option>
+                      <option value="XII-7">XII-7</option>
+                      <option value="XII-8">XII-8</option>
+                      <option value="XII-9">XII-9</option>
+                    </optgroup>
+                    <optgroup label="Kelas XI">
+                      <option value="XI-1">XI-1</option>
+                      <option value="XI-2">XI-2</option>
+                      <option value="XI-3">XI-3</option>
+                      <option value="XI-4">XI-4</option>
+                      <option value="XI-5">XI-5</option>
+                      <option value="XI-6">XI-6</option>
+                      <option value="XI-7">XI-7</option>
+                      <option value="XI-8">XI-8</option>
+                      <option value="XI-9">XI-9</option>
+                    </optgroup>
+                    <optgroup label="Kelas X">
+                      <option value="X-1">X-1</option>
+                      <option value="X-2">X-2</option>
+                      <option value="X-3">X-3</option>
+                      <option value="X-4">X-4</option>
+                      <option value="X-5">X-5</option>
+                      <option value="X-6">X-6</option>
+                      <option value="X-7">X-7</option>
+                      <option value="X-8">X-8</option>
+                      <option value="X-9">X-9</option>
+                      <option value="X-10">X-10</option>
+                    </optgroup>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tenggat Waktu</label>
+                  <input id="new-task-deadline" type="text" required placeholder="Besok, 23:59 WIB" class="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Instruksi Pengerjaan</label>
+                <textarea id="new-task-desc" rows="3" required placeholder="Tuliskan detail instruksi tugas..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"></textarea>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-md transition-colors">
+                + Terbitkan Tugas
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6">
+            <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-1">Jawaban Siswa yang Masuk</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">Periksa berkas dan berikan penilaian langsung kepada siswa.</p>
+            <div id="teacher-submissions-list" class="space-y-4"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 4: KONFIGURASI ADMIN ==================== -->
+  <section id="view-admin" class="hidden pt-28 pb-20 px-4 sm:px-6 lg:px-8 min-h-screen">
+    <div class="max-w-4xl mx-auto">
+      <div class="mb-8">
+        <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">Panel Administrator</span>
+        <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-2">Konfigurasi Portal PirantiReka</h1>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Ubah identitas web, pengumuman, dan kontak email yang tampil di halaman utama.</p>
+      </div>
+
+      <div class="grid md:grid-cols-12 gap-6">
+        <div class="md:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6">
+          <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-4">Pengaturan Identitas & Kontak</h2>
+          <form id="admin-config-form" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nama Brand / Portal</label>
+              <input id="cfg-portal-name" type="text" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Badge Jurusan & Sekolah</label>
+              <input id="cfg-school-name" type="text" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Email Kontak Resmi</label>
+              <input id="cfg-contact-email" type="email" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Teks Pengumuman Atas</label>
+              <textarea id="cfg-announcement" rows="2" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"></textarea>
+            </div>
+            <div class="flex items-center justify-between pt-2">
+              <button type="button" onclick="resetSystemDemo()" class="text-xs font-semibold text-rose-600 hover:underline">
+                Reset Data Demo
+              </button>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-md transition-colors">
+                Simpan Konfigurasi
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="md:col-span-5 space-y-4">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-3">Ringkasan Sistem</h3>
+            <div id="admin-stats-box" class="space-y-3 text-sm"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium shadow-xl">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toast-message">Berhasil disimpan</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
